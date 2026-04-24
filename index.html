@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipEnglish</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ===================== PANTALLA 1: INICIO ===================== -->
+    <div id="screen-home" class="screen active">
+
+      <header>
+        <h1>FlipEnglish</h1>
+        <p class="subtitle">Aprende inglés con tarjetas didácticas</p>
+      </header>
+
+      <!-- Selector de categorías -->
+      <div class="section-title">Categoría</div>
+      <div class="category-grid" id="category-grid">
+        <!-- Se genera desde script.js -->
+      </div>
+
+      <!-- Opciones -->
+      <div class="section-title">Opciones</div>
+      <div class="mode-options">
+
+        <!-- Toggle barajar -->
+        <div class="toggle-row">
+          <span class="toggle-label">🔀 Barajar tarjetas</span>
+          <div class="toggle" id="toggle-shuffle" onclick="toggleShuffle()">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+
+        <!-- Botón modo repaso -->
+        <button class="btn btn-repaso" id="btn-repaso" onclick="startRepaso()">
+          📋 Modo repaso &nbsp;<span id="repaso-count" class="repaso-badge"></span>
+        </button>
+
+      </div>
+
+      <!-- Botón principal -->
+      <button class="btn btn-start" onclick="startDeck()">Comenzar →</button>
+
+      <!-- Enlace estadísticas -->
+      <button class="btn-link" onclick="showScreen('screen-stats')">📊 Ver estadísticas</button>
+
+    </div>
+
+    <!-- ===================== PANTALLA 2: JUEGO ===================== -->
+    <div id="screen-game" class="screen">
+
+      <!-- Barra superior del juego -->
+      <div class="game-header">
+        <button class="btn-back" onclick="goHome()">← Salir</button>
+        <span class="game-mode-label" id="game-mode-label"></span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="progress-area">
+        <div class="progress-labels">
+          <span id="progress-text">Tarjeta 1 de 100</span>
+          <span id="score-text">✅ 0 &nbsp; ❌ 0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta con animación de volteo -->
+      <div class="card-scene">
+        <div class="card" id="card">
+          <div class="card-face card-front">
+            <span class="card-label">Inglés</span>
+            <p class="card-word" id="word-en"></p>
+            <span class="card-hint">Haz clic para ver el significado</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-label">Español</span>
+            <p class="card-word" id="word-es"></p>
+            <span class="card-hint">¿Lo sabías?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de respuesta (aparecen al voltear) -->
+      <div class="answer-buttons" id="answer-buttons">
+        <button class="btn btn-no" onclick="answer(false)">❌ No lo supe</button>
+        <button class="btn btn-yes" onclick="answer(true)">✅ Lo supe</button>
+      </div>
+
+    </div>
+
+    <!-- ===================== PANTALLA 3: RESUMEN ===================== -->
+    <div id="screen-summary" class="screen">
+      <div class="summary-box">
+        <h2 id="summary-title">Sesión completada</h2>
+        <p id="summary-text"></p>
+        <div class="summary-actions">
+          <button class="btn btn-repaso" id="btn-summary-repaso" onclick="startRepasoFromSummary()">
+            📋 Repasar errores
+          </button>
+          <button class="btn btn-start" onclick="goHome()">← Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PANTALLA 4: ESTADÍSTICAS ===================== -->
+    <div id="screen-stats" class="screen">
+      <div class="stats-header">
+        <button class="btn-back" onclick="showScreen('screen-home')">← Volver</button>
+        <h2>Estadísticas</h2>
+      </div>
+      <div id="stats-content"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
